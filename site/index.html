@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Code in the open this December: DSIT Advent of Code 2026 guide</title>
+<meta name="description" content="A step-by-step, beginner-friendly guide to taking part in Advent of Code 2026 with GitHub, coding in the open from day 1. For #all-dsit-aoc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l6 8h-3l5 7h-3l5 7H6l5-7H8l5-7h-3z' fill='%230b6e4f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-tree" viewBox="0 0 32 32"><path d="M16 3l6 8h-3l5 7h-3l5 7H6l5-7H8l5-7h-3z" fill="currentColor" opacity=".9"/><rect x="14" y="25" width="4" height="4" rx="1" fill="currentColor"/><circle cx="13" cy="15" r="1.6" fill="#fff"/><circle cx="19" cy="20" r="1.6" fill="#fff"/></symbol>
+<symbol id="i-shield" viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 16l3.5 3.5L21 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-template" viewBox="0 0 32 32"><rect x="9" y="4" width="17" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 9v16a3 3 0 003 3h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 11h9M13 15h9M13 19h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 32 32"><path d="M9 21a5 5 0 01-.6-10A7 7 0 0122 9a5 5 0 011 12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 14l-2.5 2.5L13 19M19 14l2.5 2.5L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 27h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-loop" viewBox="0 0 32 32"><path d="M25 12a10 10 0 00-17-3M7 20a10 10 0 0017 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 4v5h5M24 28v-5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 14v-3a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="20.5" r="2" fill="currentColor"/></symbol>
+<symbol id="i-chat" viewBox="0 0 32 32"><path d="M5 7h18a3 3 0 013 3v9a3 3 0 01-3 3h-9l-6 5v-5H5a3 3 0 01-3-3v-9a3 3 0 013-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10" cy="14.5" r="1.6" fill="currentColor"/><circle cx="15" cy="14.5" r="1.6" fill="currentColor"/><circle cx="20" cy="14.5" r="1.6" fill="currentColor"/></symbol>
+<symbol id="i-branch" viewBox="0 0 32 32"><circle cx="9" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="25" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 10v12M23 15c0 5-6 5-12 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-folder" viewBox="0 0 32 32"><path d="M4 9a2 2 0 012-2h7l3 3h10a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 18h10M16 13v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-link" viewBox="0 0 32 32"><path d="M13 19l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 9l2-2a5 5 0 017 7l-2 2M18 23l-2 2a5 5 0 01-7-7l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-bot" viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 5v5M3 16v4M29 16v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/><path d="M12 21.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 32 32"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-badge" viewBox="0 0 32 32"><circle cx="16" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 18l-3 10 8-4 8 4-3-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-people" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="22" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M3 26c0-5 4-8 8-8s8 3 8 8M18 25c.5-4 3-6 5-6 3 0 6 2 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+<symbol id="i-review" viewBox="0 0 32 32"><path d="M5 5h15a3 3 0 013 3v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5v19a3 3 0 003 3h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 11h9M9 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20.5 22l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-avatar" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="56" fill="#ffd36e"/><circle cx="60" cy="60" r="56" fill="none" stroke="#8a5a00" stroke-width="3"/>
+<path d="M22 50c4-22 22-34 40-34s34 12 38 32c-8-8-20-12-38-12s-31 5-40 14z" fill="#6b4a2b"/>
+<circle cx="42" cy="60" r="13" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="78" cy="60" r="13" fill="#fff" stroke="#1d2b3a" stroke-width="4"/>
+<path d="M55 60h10" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M29 58l-8-3M91 58l8-3" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="44" cy="61" r="4.5" fill="#1d2b3a"/><circle cx="80" cy="61" r="4.5" fill="#1d2b3a"/><circle cx="46" cy="59" r="1.5" fill="#fff"/><circle cx="82" cy="59" r="1.5" fill="#fff"/>
+<path d="M42 84c10 10 26 10 36 0" fill="none" stroke="#1d2b3a" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="30" cy="80" r="6" fill="#f59e9e" opacity=".55"/><circle cx="90" cy="80" r="6" fill="#f59e9e" opacity=".55"/>
+</symbol>
+</svg>
+<div class="liquid" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<header class="top wrap">
+  <div class="bar glass">
+    <a class="brand" href="#main"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg>DSIT AoC 2026</a>
+    <nav class="top" aria-label="On this page"><ul>
+      <li><a href="#campaign">Learn · Do · Prove</a></li><li><a href="#about">What it is</a></li><li><a href="#non-nerds">Non-nerds</a></li><li><a href="#steps">Steps</a></li><li><a href="#prove">Certify</a></li><li><a href="#professions">Professions</a></li><li><a href="#faq">Questions</a></li>
+    </ul></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span><span class="visually-hidden"> theme: switch</span></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero glass" aria-labelledby="title">
+    <div>
+      <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Advent of Code 2026 is on</span>
+      <h1 id="title">Code in the open <span class="grad">this December</span></h1>
+      <p class="lead">A friendly, step-by-step start with GitHub for everyone in <strong>#all-dsit-aoc</strong>. No experience needed, nothing to install, and nothing to pay.</p>
+      <p class="newhere"><a href="#about">New to this? What DSIT AoC 2026 is, and why it's AI-free <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/cyberdudeuk/dsit-aoc-2026/generate">Use the template <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn secondary" href="#steps"><svg aria-hidden="true"><use href="#i-play"/></svg> See the 8 steps</a>
+      </div>
+      <p class="unlock" id="unlock" aria-live="off">Puzzles unlock daily from 1 December, at 5am UK time.</p>
+    </div>
+    <div class="hero-side">
+      <a class="nn-card glass" href="#non-nerds">
+        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="A friendly smiley face with glasses"><use href="#i-avatar"/></svg>
+        <span class="nn-title"><span class="nn-pre">GitHub for</span> <s class="nn-struck">Dummies<span class="visually-hidden"> (crossed out)</span></s> <span class="ink">non-Nerds</span></span>
+        <span class="nn-sub">The click-by-click guide. No commands, no jargon. <span class="nn-go">Start here →</span></span>
+      </a>
+    <figure style="margin:0">
+      <svg class="garland" viewBox="10 90 520 145" role="img" aria-labelledby="g-t g-d">
+        <title id="g-t">Your commit history, drawn as a festive garland</title>
+        <desc id="g-d">A line of seven coloured baubles, one for each commit you push, with a branch splitting off and joining back, like a pull request.</desc>
+        <path class="wire" d="M20 150 C 60 150, 90 112, 130 118 S 180 142, 200 140 S 250 108, 270 112 S 320 140, 340 138 S 390 112, 410 116 S 450 138, 510 132"/>
+        <path class="branch" d="M200 140 C 230 190, 300 200, 340 138"/>
+        <circle class="bead" cx="270" cy="190" r="10" fill="var(--gold)" style="animation-delay:2.6s"/>
+        <circle class="bead" cx="60" cy="150" r="13" fill="var(--accent)" style="animation-delay:0.50s"/><circle class="bead" cx="56" cy="146" r="3.5" fill="#fff" opacity=".7" style="animation-delay:0.50s"/>
+<circle class="bead" cx="130" cy="118" r="13" fill="var(--accent-2)" style="animation-delay:0.88s"/><circle class="bead" cx="126" cy="114" r="3.5" fill="#fff" opacity=".7" style="animation-delay:0.88s"/>
+<circle class="bead" cx="200" cy="140" r="13" fill="var(--accent-3)" style="animation-delay:1.26s"/><circle class="bead" cx="196" cy="136" r="3.5" fill="#fff" opacity=".7" style="animation-delay:1.26s"/>
+<circle class="bead" cx="270" cy="112" r="13" fill="var(--gold)" style="animation-delay:1.64s"/><circle class="bead" cx="266" cy="108" r="3.5" fill="#fff" opacity=".7" style="animation-delay:1.64s"/>
+<circle class="bead" cx="340" cy="138" r="13" fill="var(--accent)" style="animation-delay:2.02s"/><circle class="bead" cx="336" cy="134" r="3.5" fill="#fff" opacity=".7" style="animation-delay:2.02s"/>
+<circle class="bead" cx="410" cy="116" r="13" fill="var(--accent-2)" style="animation-delay:2.40s"/><circle class="bead" cx="406" cy="112" r="3.5" fill="#fff" opacity=".7" style="animation-delay:2.40s"/>
+<circle class="bead" cx="470" cy="136" r="13" fill="var(--accent-3)" style="animation-delay:2.78s"/><circle class="bead" cx="466" cy="132" r="3.5" fill="#fff" opacity=".7" style="animation-delay:2.78s"/>
+        <text class="label" x="40" y="190">day01</text><text class="label" x="232" y="222">pull request</text><text class="label" x="440" y="180">main</text>
+      </svg>
+      <figcaption class="visually-hidden">Each bauble is one commit. The lower loop is a branch merged back through a pull request.</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section id="campaign" class="campaign" aria-labelledby="camp-h">
+    <div class="glass camp-wrap reveal">
+      <p class="eyebrow camp-eyebrow">The campaign</p>
+      <h2 id="camp-h" class="camp-title"><span>Learn it.</span> <span>Do it.</span> <span>Prove it.</span></h2>
+      <p class="camp-lead">Three steps to being confident with GitHub, open to every profession in government. Advent of Code is the "do it" part: a fun, low-stakes way to practise.</p>
+      <ol class="camp-steps">
+        <li class="camp-step"><a href="#non-nerds"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-book"/></svg></span><span class="camp-k">1. Learn it</span><span class="camp-d">The click-by-click guide for non-nerds, and the skills you already have.</span></a></li>
+        <li class="camp-step"><a href="#steps"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span class="camp-k">2. Do it</span><span class="camp-d">Advent of Code in the open: your own repo, a commit a day, a green tick, a review.</span></a></li>
+        <li class="camp-step"><a href="#prove"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="camp-k">3. Prove it</span><span class="camp-d">A free GitHub certification through Get Tech Certified, until 31 December.</span></a></li>
+      </ol>
+      <ul class="camp-chips" aria-label="Linked initiatives">
+        <li><svg aria-hidden="true"><use href="#i-bot"/></svg>One Big Thing 2026: AI in Action</li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Secure by default</li>
+        <li><svg aria-hidden="true"><use href="#i-people"/></svg>Every profession welcome</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="what-h">
+    <div class="section-head reveal"><div><h2 id="what-h">New here? What DSIT AoC 2026 is</h2><p>DSIT AoC 2026 is DSIT's own run of <strong>Advent of Code 2026</strong>: the same puzzles as everyone else, plus a DSIT leaderboard, a Slack channel and this guide to doing it all on GitHub.</p></div></div>
+    <div class="about-grid">
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg><h3>Advent of Code, the short version</h3>
+        <p>An advent calendar of small programming puzzles, one a day from 1 December, made by Eric Wastl since 2015. It's free, you can use any language, and you don't need a computer science background. Each puzzle has two parts, and the second builds on the first.</p>
+        <p>Since 2025 there have been 12 puzzles, so it ends mid-December, and the global leaderboard has gone. Only private ones remain, like ours. <a href="https://adventofcode.com/2026/about">About Advent of Code</a></p></article>
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-clock"/></svg><h3>DSIT's version, and a bit of history</h3>
+        <p>DSIT colleagues have had their own Advent of Code Slack and private leaderboard since at least December 2024. This year the <strong>DSIT Advent of Code Challenge runs 1 to 20 December</strong>. You get the daily puzzles, the <strong>#all-dsit-aoc</strong> Slack channel to swap approaches without spoilers, and a private DSIT leaderboard with an edible prize for the winner.</p>
+        <p>Daily puzzle links go up in Slack and in the directorate's Teams channel. Everyone's welcome, from first-timers to seasoned coders.</p></article>
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent-3)"><use href="#i-target"/></svg><h3>Why we're doing it</h3>
+        <dl class="aims">
+          <dt>Purpose</dt><dd>Build coding and problem-solving confidence across DSIT, in a fun, low-pressure way.</dd>
+          <dt>Aims</dt><dd>Make coding feel approachable for anyone, and make GitHub feel as ordinary as SharePoint.</dd>
+          <dt>Goals</dt><dd>More people coding in the open, and more people able to review and approve each other's work.</dd>
+          <dt>Objectives</dt><dd>By the end of December, everyone taking part has their own public repository, commits on the days they play, gets green ticks from the automatic checks, and has reviewed at least one pull request.</dd>
+        </dl></article>
+      <article class="glass about-card wide reveal"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-link"/></svg><h3>How it joins up with the GitHub Repos Asset Catalogue</h3>
+        <div class="two"><p>The <a href="https://cyberdudeuk.github.io/github-repos-asset-catalogue/">GitHub Repos Asset Catalogue</a> started as an inventory of the code our directorate already keeps on GitHub, so it can be found, reused and looked after rather than built again. It has since grown into a catalogue of UK public sector code.</p>
+        <p>Both come from the same idea: <a href="https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html">use GitHub</a> and <a href="https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open">make new source code open</a>. The catalogue shows what already exists. AoC builds the skills to work with it: finding a repo, reading code, raising an issue and reviewing a pull request. Everyone who gets comfortable here is one more possible reviewer or contributor for the code it lists.</p></div></article>
+      <article class="glass about-card wide reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-bot"/></svg><h3>AI tools: what's possible, and why AoC is AI-free</h3>
+        <div class="two">
+          <div><h4>What AI coding assistants can do</h4>
+          <p>Tools like GitHub Copilot can explain a piece of code, suggest the next few lines, write tests, review a pull request and turn a plain-English description into a first draft. This year's One Big Thing, <a href="https://moderncivilservice.campaign.gov.uk/">AI in Action</a>, is about putting tools like these to work in our jobs.</p></div>
+          <div><h4>Why we leave them out of Advent of Code</h4>
+          <p>Advent of Code's maker asks people not to use AI to solve the puzzles, and DSIT's welcome post asks the same. The puzzles are written for people to enjoy, and the learning is in the thinking. So:</p>
+          <ul>
+            <li>Solve each puzzle yourself. If you have Copilot, turn off its suggestions in your AoC repository while you solve, from the Copilot menu in the status bar.</li>
+            <li>Once you've solved a day, asking AI to explain a different approach or tidy your tests is a good way to learn how these tools work, without spoiling anything.</li>
+            <li>Never paste the puzzle text or your input into an AI tool. They aren't yours to share.</li>
+          </ul></div>
+        </div></article>
+    </div>
+  </section>
+
+  <section id="non-nerds" class="nn" aria-labelledby="nn-h">
+    <div class="glass nn-wrap">
+      <div class="nn-head reveal">
+        <svg class="avatar big" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-avatar"/></svg>
+        <div><h2 id="nn-h">GitHub for <s class="nn-struck">Dummies<span class="visually-hidden"> (crossed out)</span></s> <span class="ink">non-Nerds</span></h2>
+        <p>Click by click, no commands, about 30 minutes, once. If you can use SharePoint, you can do this. You'll need a browser, your phone for a sign-in code, and a cup of tea.</p></div>
+      </div>
+      <ol class="nn-steps">
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">1</span><div><h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Make your GitHub account</h3><p>github.com/signup → email → password → username → the code GitHub emails you. Then turn on two-factor sign-in under <b>Settings</b>.</p></div><span class="badge">10 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">2</span><div><h3><svg aria-hidden="true"><use href="#i-template"/></svg>Get your copy of the starter kit</h3><p>On the guide's page press <b>Use this template</b> → <b>Create a new repository</b>. Name it <code>advent-of-code-2026</code>, leave it Public, press <b>Create</b>.</p></div><span class="badge">2 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">3</span><div><h3><svg aria-hidden="true"><use href="#i-cloud"/></svg>Open it in your browser</h3><p>Green <b>Code</b> button → <b>Codespaces</b> → <b>Create codespace on main</b>. Like Office on the web: nothing to install.</p></div><span class="badge">3 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">4</span><div><h3><svg aria-hidden="true"><use href="#i-tree"/></svg>Do the puzzle</h3><p>Open today's puzzle at adventofcode.com. Your input goes in the <code>inputs</code> folder and is never shared.</p></div><span class="badge">Your pace</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">5</span><div><h3><svg aria-hidden="true"><use href="#i-folder"/></svg>Save your work, the git way</h3><p><b>Source Control</b> icon → type a note like <i>Day 1 part 1</i> → <b>Commit</b> (save a version) → <b>Sync Changes</b> (send it to GitHub).</p></div><span class="badge">1 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">6</span><div><h3><svg aria-hidden="true"><use href="#i-loop"/></svg>Look for the green tick</h3><p>On github.com open the <b>Actions</b> tab. Green tick: all good. Red cross: click it, or ask in #all-dsit-aoc.</p></div><span class="badge">30 sec</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">7</span><div><h3><svg aria-hidden="true"><use href="#i-chat"/></svg>Switch off, then say hello</h3><p><b>Codespaces</b> (bottom left) → <b>Stop</b>. Then post your repo link in #all-dsit-aoc.</p></div><span class="badge">1 min</span></li>
+      </ol>
+      <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/00-github-for-non-nerds.md">The full click-by-click guide, with every button named</a></p>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="section-head reveal"><div><h2 id="skills-h">You already have the skills</h2><p>Coding and GitHub are mostly things you already do, with new names.</p></div></div>
+    <ul class="skills">
+        <li class="glass skill reveal"><p class="if">If you can <strong>ride a bike</strong>,</p><p class="then">you can <span class="ink">learn git</span></p><p class="why">Wobbly at first, then it becomes automatic. The template is your stabilisers, and you never really forget.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>follow a recipe</strong>,</p><p class="then">you can <span class="ink">write code</span></p><p class="why">A program is a recipe: the ingredients are your input, the method is your code, and the dish is your answer.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>write an Excel formula</strong>,</p><p class="then">you can <span class="ink">program</span></p><p class="why">=SUM(A1:A10) takes inputs, does something to them and gives an answer. That's exactly what a function is.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>press Save and look at Version history</strong>,</p><p class="then">you can <span class="ink">commit</span></p><p class="why">A commit is a saved version with a note saying what changed.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>use Track Changes and ask a colleague to review</strong>,</p><p class="then">you can <span class="ink">open a pull request</span></p><p class="why">Changes that are proposed, discussed, approved, then merged.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>keep a to-do list</strong>,</p><p class="then">you can <span class="ink">use issues</span></p><p class="why">One item per job, ticked off when it's done. A commit can even tick it for you.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>do a jigsaw, sudoku or crossword</strong>,</p><p class="then">you can <span class="ink">solve the puzzles</span></p><p class="why">Break the problem into pieces, start with the edges, and check against the example.</p></li>
+        <li class="glass skill reveal"><p class="if">If you can <strong>write a clear email subject line</strong>,</p><p class="then">you can <span class="ink">write a commit message</span></p><p class="why">Short, specific and useful to someone reading it months later.</p></li>
+    </ul>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-h">
+    <div class="section-head reveal">
+      <div><h2 id="steps-h">Eight short steps</h2><p>Take them in order. Tick each one off as you go: your progress stays in this browser.</p></div>
+      <div class="progress"><div class="track" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="fill"></div></div><small id="progress-label">0 of 8 steps done</small></div>
+    </div>
+    <ol class="steps">
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent)"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <span class="num">Step 1</span>
+        <h3>Set up GitHub</h3>
+        <p>Make an account, turn on two-factor sign-in and keep your email address private.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/01-set-up-github.md">Read step 1<span class="visually-hidden">: Set up GitHub</span></a><span class="badge">10 min</span>
+          <label><input type="checkbox" value="1"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-3)"><svg aria-hidden="true"><use href="#i-template"/></svg></div>
+        <span class="num">Step 2</span>
+        <h3>Create your repository</h3>
+        <p>Press <strong>Use this template</strong>, make it public, then run one command to make it yours.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/02-create-your-repository.md">Read step 2<span class="visually-hidden">: Create your repository</span></a><span class="badge">5 min</span>
+          <label><input type="checkbox" value="2"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-2)"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div>
+        <span class="num">Step 3</span>
+        <h3>Choose where to code</h3>
+        <p>Codespaces in your browser, nothing to install. Or your own machine if you're allowed.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/03-choose-where-to-code.md">Read step 3<span class="visually-hidden">: Choose where to code</span></a><span class="badge">5 min</span>
+          <label><input type="checkbox" value="3"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent)"><svg aria-hidden="true"><use href="#i-loop"/></svg></div>
+        <span class="num">Step 4</span>
+        <h3>Your daily routine</h3>
+        <p>Make the day's folder, test with the example, then commit and push. Watch for the green tick.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/04-daily-routine.md">Read step 4<span class="visually-hidden">: Your daily routine</span></a><span class="badge">Daily</span>
+          <label><input type="checkbox" value="4"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-2)"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <span class="num">Step 5</span>
+        <h3>What not to commit</h3>
+        <p>Puzzle inputs, puzzle text and secrets stay out. The template already ignores them.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/05-what-not-to-commit.md">Read step 5<span class="visually-hidden">: What not to commit</span></a><span class="badge">5 min</span>
+          <label><input type="checkbox" value="5"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-3)"><svg aria-hidden="true"><use href="#i-chat"/></svg></div>
+        <span class="num">Step 6</span>
+        <h3>Share and get help</h3>
+        <p>Post in #all-dsit-aoc, avoid spoilers, and tag your repo dsit-aoc-2026.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/06-share-and-get-help.md">Read step 6<span class="visually-hidden">: Share and get help</span></a><span class="badge">2 min</span>
+          <label><input type="checkbox" value="6"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--gold)"><svg aria-hidden="true"><use href="#i-branch"/></svg></div>
+        <span class="num">Step 7</span>
+        <h3>Going further</h3>
+        <p>Branches, pull requests and code review, the habits you'll use on real government repos.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/07-going-further.md">Read step 7<span class="visually-hidden">: Going further</span></a><span class="badge">Optional</span>
+          <label><input type="checkbox" value="7"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-2)"><svg aria-hidden="true"><use href="#i-review"/></svg></div>
+        <span class="num">Step 8</span>
+        <h3>Review, approve and collaborate</h3>
+        <p>Become a reviewer: comment, suggest, approve. Then use GitHub for guidance, glossaries and team planning too.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/08-review-and-collaborate.md">Read step 8<span class="visually-hidden">: Review, approve and collaborate</span></a><span class="badge">15 min</span>
+          <label><input type="checkbox" value="8"> Done</label></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="sharepoint" class="analogy" aria-labelledby="sp-h">
+    <div class="section-head reveal"><div><h2 id="sp-h">GitHub, explained with OneDrive and SharePoint</h2><p>If you use OneDrive and SharePoint at work, you already know most of the ideas. GitHub is the same idea of shared, versioned files, built for code.</p></div></div>
+    <div class="glass reveal">
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">GitHub terms and their nearest OneDrive or SharePoint equivalent</caption>
+        <thead><tr><th scope="col">In GitHub</th><th scope="col">Is a bit like, in OneDrive and SharePoint</th></tr></thead>
+        <tbody>
+          <tr><td>Repository</td><td>A SharePoint site and its document library</td></tr>
+          <tr><td>README</td><td>The site's home page</td></tr>
+          <tr><td>Commit</td><td>Saving a version, seen in Version history (but only when you choose)</td></tr>
+          <tr><td>Push</td><td>OneDrive syncing your changes up to the cloud</td></tr>
+          <tr><td>Clone</td><td>Syncing a library to your own computer</td></tr>
+          <tr><td>Branch</td><td>A copy of a document to try changes safely</td></tr>
+          <tr><td>Pull request</td><td>Sending a document for review and approval</td></tr>
+          <tr><td>Issues</td><td>A Planner board of tasks</td></tr>
+          <tr><td>GitHub Actions</td><td>A Power Automate flow that runs on each change</td></tr>
+          <tr><td>Codespaces</td><td>Opening a file in the browser version of Office instead of the desktop app</td></tr>
+          <tr><td>Public repository</td><td>A sharing link set to “Anyone”</td></tr>
+          <tr><td>.gitignore</td><td>Files you keep on your machine and never upload</td></tr>
+        </tbody></table></div>
+      <div class="cols">
+        <div><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-3)"><use href="#i-folder"/></svg> Saving is deliberate</h3><p>OneDrive saves as you type. Git records a version only when you commit, with a note saying what changed. You get a clean history of meaningful steps.</p></div>
+        <div><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-lock"/></svg> Public means the whole internet</h3><p>A public repo is like an “Anyone” link that never expires, and its history keeps everything. Check what you're committing before you push.</p></div>
+      </div>
+    </div>
+    <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/github-for-sharepoint-users.md">Read the full comparison, with the differences that matter</a></p>
+  </section>
+
+  <section id="review" aria-labelledby="rev-h">
+    <div class="section-head reveal"><div><h2 id="rev-h">Review, approve and collaborate</h2><p>Teams need more people who can review and approve. You don't have to be a developer: most reviews ask whether it's clear, does what it says, and has nothing in it that shouldn't be public.</p></div></div>
+    <div class="rev-grid">
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-review"/></svg> Review in five clicks</h3>
+        <ol><li>Open the pull request and read its description</li><li><b>Files changed</b>: like Track Changes, side by side</li><li>Hover over a line, press <b>+</b>, add a comment</li><li>Use a <b>suggestion</b> for small fixes, accepted with one click</li><li><b>Review changes</b> → Approve, Comment or Request changes</li></ol></div>
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-3)"><use href="#i-shield"/></svg> It's like clearance</h3>
+        <dl><dt>Pull request</dt><dd>A draft sent for clearance</dd><dt>Approve</dt><dd>Signing it off</dd><dt>Request changes</dt><dd>Sending it back with comments</dd><dt>Branch protection</dt><dd>Nothing goes out without clearance</dd><dt>CODEOWNERS</dt><dd>The named approver for each area</dd></dl></div>
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-chat"/></svg> Not just for code</h3>
+        <ul><li>Guidance and standards, reviewed and published</li><li>Glossaries, data dictionaries and code lists</li><li>Meeting notes and decision logs</li><li>Requests through issue forms instead of an inbox</li><li>Team planning on a Project board</li></ul></div>
+    </div>
+    <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/08-review-and-collaborate.md">Step 8: every feature, what it's like at work, and how to review click by click</a></p>
+  </section>
+
+  <section id="prove" aria-labelledby="prove-h">
+    <div class="section-head reveal"><div><h2 id="prove-h">Prove it: get certified</h2><p>Once you've done a few days, turn what you've learnt into a recognised certificate. It's free for public servants until 31 December 2026.</p></div></div>
+    <div class="prove-grid">
+      <article class="glass prove-card main reveal"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-badge"/></svg><h3>GitHub certifications through Get Tech Certified</h3>
+        <p><a href="https://governmentdigitalanddatahub.campaign.gov.uk/learn/get-tech-certified/software-engineering/">Get Tech Certified 2026</a> is run by the Government Digital Service. It offers free learning and certification pathways to people across the UK public sector, including civil servants, local government and the NHS, from 1 October to 31 December 2026. You don't need a tech role. Register with your work email address.</p>
+        <p>Its software engineering list includes Microsoft's GitHub certifications:</p>
+        <ul class="certs">
+          <li><strong>GH-900 GitHub Foundations</strong> <span class="lvl">Start here</span> Repos, commits, branches, pull requests: everything you'll have practised in December.</li>
+          <li><strong>GH-300 GitHub Copilot</strong> <span class="lvl">AI in Action</span> Using an AI coding assistant well, outside the puzzles.</li>
+          <li><strong>GH-200 GitHub Actions</strong> <span class="lvl">Automation</span> The automatic checks behind your green tick.</li>
+          <li><strong>GH-500 GitHub Advanced Security</strong> <span class="lvl">Cyber</span> Secret scanning, dependency alerts and code scanning.</li>
+        </ul>
+        <p class="note">Each course sets its own registration, voucher and exam deadlines, so check them early. Don't leave it until the last week of December.</p></article>
+      <article class="glass prove-card reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-bot"/></svg><h3>One Big Thing 2026: AI in Action</h3>
+        <p>This year's <a href="https://moderncivilservice.campaign.gov.uk/">One Big Thing</a> runs from October 2026 to February 2027 and is about putting AI to work. In most departments that means a team workshop, so check your intranet for your department's plan.</p>
+        <p>For anyone who codes, an AI coding assistant is AI in action. Keep it out of the puzzles, use it on your own work afterwards, and GH-300 proves you can use it well.</p></article>
+      <article class="glass prove-card reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-shield"/></svg><h3>Secure by default</h3>
+        <p>The template teaches safe habits from day 1: no secrets in code, inputs kept out of git, automatic dependency updates and pinned actions. That's the same thinking the new Government Cyber Profession is building across government.</p>
+        <p>Want to go further? GH-500 covers GitHub's security features, and Get Tech Certified has a whole cyber security section.</p></article>
+    </div>
+  </section>
+
+  <section id="professions" aria-labelledby="prof-h">
+    <div class="section-head reveal"><div><h2 id="prof-h">For every profession</h2><p>GitHub isn't just for developers. It's a place to keep work, see its history, propose changes and get them reviewed. Here's what it can do for your profession.</p></div></div>
+    <ul class="profs">
+      <li class="glass prof reveal"><h3>Digital and data</h3><p>Make it your everyday tool, and become one of the reviewers and approvers your teams need.</p></li>
+      <li class="glass prof reveal"><h3>Cyber and security</h3><p>Review changes for anything that shouldn't be public, and switch on secret scanning and dependency alerts.</p></li>
+      <li class="glass prof reveal"><h3>Analysis</h3><p>Reproducible analysis: code, a written method and tests together, so anyone can rerun your numbers.</p></li>
+      <li class="glass prof reveal"><h3>Policy</h3><p>Draft guidance in the open, keep every version, and take comments through issues instead of an inbox.</p></li>
+      <li class="glass prof reveal"><h3>Project delivery</h3><p>Issues and project boards make the plan visible: who's doing what, what's blocked and what's done.</p></li>
+      <li class="glass prof reveal"><h3>Finance</h3><p>Version-controlled models and scripts give you a clear record of who changed what, when and why.</p></li>
+      <li class="glass prof reveal"><h3>Commercial</h3><p>Check what code government already has before funding a new build, in the <a href="https://cyberdudeuk.github.io/github-repos-asset-catalogue/">GitHub Repos Asset Catalogue</a>.</p></li>
+      <li class="glass prof reveal"><h3>Communication</h3><p>Publish simple web pages with GitHub Pages, with every change reviewed before it goes live.</p></li>
+      <li class="glass prof reveal"><h3>Knowledge and information management</h3><p>Full version history, open formats and a clear owner for every file.</p></li>
+      <li class="glass prof reveal"><h3>Science and engineering</h3><p>Share code and models so others can check, reuse and build on your work.</p></li>
+      <li class="glass prof reveal"><h3>HR and operational delivery</h3><p>Turn checklists and repeat requests into issue templates that people fill in the same way every time.</p></li>
+      <li class="glass prof reveal"><h3>Low-code and no-code builders</h3><p>Keep exported solutions, flows and scripts in a repository, so changes are versioned, reviewed and easy to roll back.</p></li>
+    </ul>
+    <p class="reveal">Don't see yours? Every profession is welcome. Ask in <strong>#all-dsit-aoc</strong> and we'll work out what fits.</p>
+  </section>
+
+  <section id="daily" aria-labelledby="daily-h">
+    <div class="quick">
+      <div class="reveal"><h2 id="daily-h">Your daily routine, in a minute</h2><p>Each day: make the folder, paste your input, test against the puzzle's example, then commit and push. GitHub runs your tests and shows a green tick.</p><p><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/04-daily-routine.md">The daily routine, step by step</a></p></div>
+      <div class="glass terminal reveal" role="img" aria-label="Terminal: the daily commands, from making the day's folder to pushing to GitHub">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <pre id="term" aria-hidden="true"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h" class="reveal">Three rules that matter</h2>
+    <div class="rules">
+      <div class="glass rule reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-lock"/></svg><h3>Never commit your input or the puzzle text</h3><p>Advent of Code asks people not to share them. The template keeps <code>inputs/</code> out of git for you.</p></div>
+      <div class="glass rule reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-shield"/></svg><h3>No secrets in code</h3><p>That means your session cookie, tokens and passwords. If one slips through, revoke it first, then remove it.</p></div>
+      <div class="glass rule reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-tree"/></svg><h3>Solve it yourself</h3><p>Advent of Code asks you not to use AI to solve the puzzles. Check our leaderboard's expectations in #all-dsit-aoc.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="reveal">Questions</h2>
+    <details class="glass faq reveal"><summary>I've never programmed. Can I take part?</summary><div>Yes. The first days are usually gentle. Try them and ask in #all-dsit-aoc when you're stuck. Learning something is the goal, not finishing every day.</div></details>
+    <details class="glass faq reveal"><summary>Does it cost anything?</summary><div>No. A personal GitHub account, public repositories, the automatic checks on public repos and the monthly Codespaces allowance are all free. Stop your codespace when you finish.</div></details>
+    <details class="glass faq reveal"><summary>Do I have to use Python?</summary><div>No. Use any language. Keep the <code>inputs/</code> and <code>solutions/dayNN/</code> folders and change the test command.</div></details>
+    <details class="glass faq reveal"><summary>Can I use my work laptop?</summary><div>Codespaces only needs a browser that can reach github.com. Installing tools locally depends on your department's IT policy.</div></details>
+    <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/faq.md">All questions and answers</a> · <a href="https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose">Ask for help with the guide</a></p>
+  </section>
+</main>
+
+<footer class="site wrap glass" aria-labelledby="about-h">
+  <div>
+    <h2 id="about-h">About this page</h2>
+    <ul>
+      <li>A community guide for colleagues taking part in Advent of Code 2026. It's independent of Advent of Code, made by Eric Wastl, and contains no puzzle text or inputs.</li>
+      <li>No cookies, no analytics and no tracking. Your step progress and theme stay in your own browser.</li>
+      <li>Questions or corrections: use the <a href="https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose">help form</a>.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Licence and source</h2>
+    <ul>
+      <li>Code: <a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/LICENSE">MIT licence</a>. Guide text: © Crown copyright, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</li>
+      <li>Source: <a href="https://github.com/cyberdudeuk/dsit-aoc-2026">github.com/cyberdudeuk/dsit-aoc-2026</a>.</li>
+      <li>Last updated 2 December 2026.</li>
+    </ul>
+  </div>
+  <div class="colophon"><div class="codes"><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code linking to github.com/cyberdudeuk/dsit-aoc-2026" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM17,2H18V3H17zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM23,2H24V3H23zM24,2H25V3H24zM25,2H26V3H25zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM12,3H13V4H12zM14,3H15V4H14zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM20,3H21V4H20zM22,3H23V4H22zM25,3H26V4H25zM26,3H27V4H26zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM25,4H26V5H25zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM11,5H12V6H11zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM25,5H26V6H25zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM13,6H14V7H13zM16,6H17V7H16zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM12,7H13V8H12zM14,7H15V8H14zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM19,7H20V8H19zM21,7H22V8H21zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM12,9H13V10H12zM13,9H14V10H13zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM23,9H24V10H23zM24,9H25V10H24zM26,9H27V10H26zM2,10H3V11H2zM5,10H6V11H5zM7,10H8V11H7zM8,10H9V11H8zM10,10H11V11H10zM14,10H15V11H14zM15,10H16V11H15zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM27,10H28V11H27zM29,10H30V11H29zM2,11H3V12H2zM3,11H4V12H3zM6,11H7V12H6zM9,11H10V12H9zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM15,11H16V12H15zM18,11H19V12H18zM19,11H20V12H19zM22,11H23V12H22zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM28,11H29V12H28zM29,11H30V12H29zM33,11H34V12H33zM34,11H35V12H34zM2,12H3V13H2zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM20,12H21V13H20zM21,12H22V13H21zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM32,12H33V13H32zM34,12H35V13H34zM4,13H5V14H4zM7,13H8V14H7zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM20,13H21V14H20zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM30,13H31V14H30zM31,13H32V14H31zM8,14H9V15H8zM12,14H13V15H12zM16,14H17V15H16zM18,14H19V15H18zM20,14H21V15H20zM22,14H23V15H22zM24,14H25V15H24zM25,14H26V15H25zM28,14H29V15H28zM31,14H32V15H31zM34,14H35V15H34zM2,15H3V16H2zM3,15H4V16H3zM5,15H6V16H5zM6,15H7V16H6zM11,15H12V16H11zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM19,15H20V16H19zM20,15H21V16H20zM22,15H23V16H22zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM33,15H34V16H33zM34,15H35V16H34zM4,16H5V17H4zM8,16H9V17H8zM9,16H10V17H9zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM23,16H24V17H23zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM32,16H33V17H32zM33,16H34V17H33zM4,17H5V18H4zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM28,17H29V18H28zM30,17H31V18H30zM33,17H34V18H33zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM16,18H17V19H16zM17,18H18V19H17zM19,18H20V19H19zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM28,18H29V19H28zM30,18H31V19H30zM31,18H32V19H31zM33,18H34V19H33zM3,19H4V20H3zM4,19H5V20H4zM6,19H7V20H6zM16,19H17V20H16zM18,19H19V20H18zM19,19H20V20H19zM20,19H21V20H20zM25,19H26V20H25zM26,19H27V20H26zM27,19H28V20H27zM29,19H30V20H29zM31,19H32V20H31zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM12,20H13V21H12zM13,20H14V21H13zM14,20H15V21H14zM15,20H16V21H15zM18,20H19V21H18zM19,20H20V21H19zM23,20H24V21H23zM26,20H27V21H26zM27,20H28V21H27zM32,20H33V21H32zM33,20H34V21H33zM34,20H35V21H34zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM10,21H11V22H10zM15,21H16V22H15zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM24,21H25V22H24zM25,21H26V22H25zM26,21H27V22H26zM27,21H28V22H27zM29,21H30V22H29zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM8,22H9V23H8zM11,22H12V23H11zM15,22H16V23H15zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM25,22H26V23H25zM33,22H34V23H33zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM7,23H8V24H7zM12,23H13V24H12zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM21,23H22V24H21zM23,23H24V24H23zM28,23H29V24H28zM33,23H34V24H33zM34,23H35V24H34zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM13,24H14V25H13zM16,24H17V25H16zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM23,24H24V25H23zM26,24H27V25H26zM28,24H29V25H28zM29,24H30V25H29zM32,24H33V25H32zM34,24H35V25H34zM3,25H4V26H3zM5,25H6V26H5zM6,25H7V26H6zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM17,25H18V26H17zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM29,25H30V26H29zM33,25H34V26H33zM34,25H35V26H34zM2,26H3V27H2zM8,26H9V27H8zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM23,26H24V27H23zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM33,26H34V27H33zM10,27H11V28H10zM13,27H14V28H13zM19,27H20V28H19zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM26,27H27V28H26zM30,27H31V28H30zM31,27H32V28H31zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM14,28H15V29H14zM15,28H16V29H15zM19,28H20V29H19zM20,28H21V29H20zM22,28H23V29H22zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM10,29H11V30H10zM11,29H12V30H11zM12,29H13V30H12zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM26,29H27V30H26zM30,29H31V30H30zM34,29H35V30H34zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM11,30H12V31H11zM12,30H13V31H12zM16,30H17V31H16zM20,30H21V31H20zM22,30H23V31H22zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM10,31H11V32H10zM11,31H12V32H11zM12,31H13V32H12zM13,31H14V32H13zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM24,31H25V32H24zM25,31H26V32H25zM28,31H29V32H28zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM11,32H12V33H11zM14,32H15V33H14zM15,32H16V33H15zM17,32H18V33H17zM18,32H19V33H18zM21,32H22V33H21zM22,32H23V33H22zM23,32H24V33H23zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM15,33H16V34H15zM19,33H20V34H19zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM26,33H27V34H26zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM17,34H18V35H17zM21,34H22V35H21zM23,34H24V35H23zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM30,34H31V35H30zM31,34H32V35H31zM33,34H34V35H33z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg>
+
+<svg class="bar" viewBox="0 0 37.400 14.058" role="img" aria-label="Barcode: DSIT-AOC-2026" xmlns="http://www.w3.org/2000/svg">
+    
+    <g id="barcode_group">
+        <rect width="100%" height="100%" style="fill:white"/>
+        <rect x="2.000mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="2.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="3.200mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="4.200mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="4.600mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="5.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="6.400mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="7.000mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="7.800mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="8.600mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="9.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="10.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="10.800mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="11.400mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="12.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="13.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="13.600mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="14.200mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="15.200mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="15.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="16.400mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="17.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="18.200mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="19.000mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="19.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="20.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="21.200mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="21.800mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="22.400mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="23.000mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="24.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="24.400mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="25.200mm" y="1.000mm" width="0.800mm" height="8.000mm" style="fill:black;"/>
+        <rect x="26.200mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="27.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="27.600mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="28.400mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="29.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="30.000mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="30.600mm" y="1.000mm" width="0.800mm" height="8.000mm" style="fill:black;"/>
+        <rect x="31.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="32.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="32.800mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <rect x="33.800mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:black;"/>
+        <rect x="34.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:black;"/>
+        <rect x="35.000mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:black;"/>
+        <text x="18.700mm" y="12.000mm" style="fill:black;font-size:6pt;text-anchor:middle;">DSIT-AOC-2026</text>
+    </g>
+</svg>
+</div></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

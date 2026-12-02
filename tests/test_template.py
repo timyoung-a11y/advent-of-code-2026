@@ -1,0 +1,214 @@
+"""Checks on the template itself, so a change to it can't quietly break what participants rely on."""
+import importlib.util
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_new_day(root):
+    spec = importlib.util.spec_from_file_location("new_day", ROOT / "scripts" / "new_day.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.ROOT = root
+    return module
+
+
+def ignored(path):
+    """True if git would ignore this path, judged by the template's own .gitignore."""
+    return subprocess.run(["git", "check-ignore", "--no-index", "-q", path], cwd=ROOT).returncode == 0
+
+
+@pytest.mark.parametrize("path", ["inputs/day01.txt", "inputs/day25.txt", ".env", ".env.local", "session.txt"])
+def test_inputs_and_secrets_are_ignored(path):
+    assert ignored(path), f"{path} would be committed"
+
+
+@pytest.mark.parametrize("path", ["inputs/README.md", "solutions/day01/solution.py", "README.md"])
+def test_normal_files_are_not_ignored(path):
+    assert not ignored(path), f"{path} would be left out"
+
+
+def test_new_day_makes_both_files_and_keeps_existing_ones(tmp_path):
+    new_day = load_new_day(tmp_path)
+    made = new_day.make(7)
+    assert sorted(p.name for p in made) == ["solution.py", "test_solution.py"]
+    mine = tmp_path / "solutions" / "day07" / "solution.py"
+    mine.write_text("my work")
+    assert new_day.make(7) == []                      # nothing overwritten
+    assert mine.read_text() == "my work"
+
+
+def test_new_day_refuses_a_day_out_of_range(tmp_path):
+    with pytest.raises(SystemExit):
+        load_new_day(tmp_path).make(0)
+
+
+def test_a_new_day_is_skipped_until_it_has_an_example(tmp_path):
+    load_new_day(tmp_path).make(3)
+    (tmp_path / "conftest.py").write_text((ROOT / "conftest.py").read_text())
+    run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(tmp_path / "solutions")],
+                         cwd=tmp_path, capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "2 skipped" in run.stdout
+
+
+def test_the_made_solution_runs_and_asks_for_input(tmp_path):
+    load_new_day(tmp_path).make(4)
+    run = subprocess.run([sys.executable, str(tmp_path / "solutions" / "day04" / "solution.py")], capture_output=True, text=True)
+    assert run.returncode != 0 and "inputs/day04.txt" in run.stderr
+
+
+def test_no_puzzle_input_is_tracked():
+    tracked = subprocess.run(["git", "ls-files", "inputs"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert tracked in ([], ["inputs/README.md"]), tracked
+
+
+def load_make_it_mine():
+    spec = importlib.util.spec_from_file_location("make_it_mine", ROOT / "scripts" / "make_it_mine.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def copy_of_template(tmp_path, remote):
+    copy = tmp_path / "copy"
+    shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+    subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
+    subprocess.run(["git", "remote", "add", "origin", remote], cwd=copy, check=True)
+    (copy / "solutions" / "day01").mkdir()
+    (copy / "solutions" / "day01" / "solution.py").write_text("mine")
+    (copy / "inputs" / "day01.txt").write_text("my input")
+    return copy
+
+
+def test_make_it_mine_tidies_a_participants_copy(tmp_path):
+    copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
+    removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
+    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
+    assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
+    assert (copy / "solutions" / "day01" / "solution.py").read_text() == "mine"      # their work is untouched
+    assert (copy / "inputs" / "day01.txt").exists() and (copy / "docs").is_dir()
+    assert (copy / ".github" / "workflows" / "tests.yml").exists()                    # checks still run
+
+
+def test_make_it_mine_refuses_to_run_in_the_guide_itself(tmp_path):
+    copy = copy_of_template(tmp_path, "https://github.com/cyberdudeuk/dsit-aoc-2026.git")
+    with pytest.raises(SystemExit):
+        load_make_it_mine().make_it_mine(copy, "Sam", "Python")
+    assert (copy / "CONTRIBUTING.md").exists()
+
+
+@pytest.mark.parametrize("bad", ["", "<script>", "x" * 61, "a\nb"])
+def test_make_it_mine_refuses_odd_names(tmp_path, bad):
+    copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
+    with pytest.raises(SystemExit):
+        load_make_it_mine().make_it_mine(copy, bad, "Python")
+
+
+def test_the_guide_never_links_to_a_file_make_it_mine_removes():
+    """After make_it_mine.py, docs/ must still work: no relative link to a file it deletes (found 1 Dec 2026)."""
+    import re
+    gone = load_make_it_mine().GUIDE_ONLY
+    broken = [(md.name, target) for md in (ROOT / "docs").glob("*.md")
+              for target in re.findall(r"\]\((\.\./[^)#]+)", md.read_text())
+              if any(target.removeprefix("../").startswith(g) for g in gone)]
+    assert broken == [], broken
+
+
+def test_the_page_workflow_only_runs_in_the_guide_repo():
+    """A participant's copy must never try to publish Pages: it would fail and show a red cross on day 1."""
+    text = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
+    assert "if: github.repository == 'cyberdudeuk/dsit-aoc-2026'" in text
+
+
+def test_the_page_loads_nothing_from_other_sites():
+    """The page's security policy allows only its own files; no external scripts, fonts or images."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    assert "default-src 'none'; script-src 'self'" in html
+    assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
+    assert "<script>" not in html                         # no inline scripts
+
+
+def test_struck_words_are_announced_as_crossed_out():
+    """Screen readers ignore strikethrough, so 'GitHub for Dummies non-Nerds' was read as an insult (found 2 Dec 2026)."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    struck = re.findall(r"<s\b[^>]*>(.*?)</s>", html)
+    assert struck and all("crossed out" in s for s in struck), struck
+
+
+def test_the_page_explains_what_dsit_aoc_is_before_the_steps():
+    """The front page assumed everyone knew what 'DSIT AoC 2026' meant (found 2 Dec 2026)."""
+    html = (ROOT / "site" / "index.html").read_text()
+    about = html.find('id="about"')
+    assert about != -1 and about < html.find('id="non-nerds"') and about < html.find('id="steps"')
+    assert 'href="#about"' in html[:about]                       # reachable from the hero and the menu
+    section = html[about:html.find("</section>", about)]
+    for needed in ("Purpose", "Aims", "Goals", "Objectives", "1 to 20 December",
+                   "github-repos-asset-catalogue", "AI-free", "Eric Wastl"):
+        assert needed in section, needed
+
+
+def test_published_words_never_use_the_old_directorate_name_or_an_email():
+    """The directorate's old name must not appear, and contact is by form only (standing rules)."""
+    import re
+    files = [ROOT / "README.md", *ROOT.glob("site/*.html"), *ROOT.glob("docs/*.md")]
+    for f in files:
+        text = f.read_text()
+        assert "OCDO" not in text and "Chief Data Officer" not in text, f
+        emails = [e for e in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
+                  if not e.endswith("@users.noreply.github.com")]   # GitHub's placeholder address is fine
+        assert not emails, (f, emails)
+
+
+def test_the_menu_hides_before_it_can_push_the_theme_button_off_the_bar():
+    """At 1100px the seven-item menu pushed the theme button outside the bar (found 2 Dec 2026)."""
+    import re
+    css = (ROOT / "site" / "style.css").read_text()
+    m = re.search(r"@media \(max-width: (\d+)px\) \{ nav\.top \{ display: none; \} \}", css)
+    assert m and int(m.group(1)) >= 1240, m and m.group(1)
+
+
+def test_the_campaign_runs_learn_do_prove_and_links_each_part():
+    """The overarching campaign is 'Learn it. Do it. Prove it.' (2 Dec 2026); each part must lead somewhere real."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    camp = html[html.find('id="campaign"'):]
+    camp = camp[:camp.find("</section>")]
+    assert "Learn it." in camp and "Do it." in camp and "Prove it." in camp
+    for target in ("#non-nerds", "#steps", "#prove"):
+        assert f'href="{target}"' in camp and f'id="{target[1:]}"' in html, target
+    assert html.find('id="campaign"') < html.find('id="about"')   # straight after the hero
+
+
+def test_prove_it_names_the_certifications_and_the_closing_date():
+    html = (ROOT / "site" / "index.html").read_text()
+    prove = html[html.find('id="prove"'):]
+    prove = prove[:prove.find("</section>")]
+    for needed in ("31 December 2026", "One Big Thing", "get-tech-certified"):
+        assert needed in prove, needed
+    certs = prove[prove.find('class="certs"'):prove.find("</ul>", prove.find('class="certs"'))]
+    for cert in ("GH-900 GitHub Foundations", "GH-300 GitHub Copilot", "GH-200 GitHub Actions", "GH-500 GitHub Advanced Security"):
+        assert f"<strong>{cert}</strong>" in certs, cert
+
+
+def test_every_profession_section_lists_more_than_just_digital():
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    sec = html[html.find('id="professions"'):]
+    sec = sec[:sec.find("</section>")]
+    assert len(re.findall(r'class="glass prof reveal"', sec)) >= 10
+
+
+def test_the_menu_never_grows_past_seven_items():
+    """Each extra menu item risks pushing the theme button off the bar (see the 1240px check)."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    nav = html[html.find('<nav class="top"'):html.find("</nav>")]
+    assert len(re.findall(r"<li>", nav)) <= 7
